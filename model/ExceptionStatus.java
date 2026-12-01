@@ -1,4 +1,7 @@
-enum ExceptionStatus {
+
+package model;
+
+public enum ExceptionStatus {
     OPEN,
     ANALYSED,
     RETRY,

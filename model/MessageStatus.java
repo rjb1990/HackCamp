@@ -1,4 +1,7 @@
-enum MessageStatus {
+
+package model;
+
+public enum MessageStatus {
     RECIEVED,
     VALIDATED,
     ROUTED,

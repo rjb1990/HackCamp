@@ -1,7 +1,9 @@
 
+package model;
+
 import java.util.UUID;
 
-class RoutingRule {
+public class RoutingRule {
     private UUID id;
     private String condition;
     private String destination;

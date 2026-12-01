@@ -1,8 +1,10 @@
 
+package model;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-class ExceptionRecord {
+public class ExceptionRecord {
     private UUID id;
     private UUID messageId;
     private String reason;

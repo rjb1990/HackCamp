@@ -1,8 +1,10 @@
 
+package model;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-class Message {
+public class Message {
     private UUID id;
     private String type;
     private String payload;

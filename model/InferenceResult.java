@@ -1,8 +1,10 @@
 
+package model;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-class InferenceResult {
+public class InferenceResult {
     private UUID id;
     private UUID messageId;
     private String summary;
