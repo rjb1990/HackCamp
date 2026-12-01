@@ -1,5 +1,8 @@
 package feeder;
 
+import service.MessageBrokerService;
+import model.Message;
+
 class DataFeederService{
 
     private MessageBrokerService brokerService;
