@@ -3,9 +3,9 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 class ExceptionRecord {
-    UUID id;
-    UUID messageId;
-    String reason;
-    ExceptionStatus status;
-    LocalDateTime createdAt;
+    private UUID id;
+    private UUID messageId;
+    private String reason;
+    private ExceptionStatus status;
+    private LocalDateTime createdAt;
 }

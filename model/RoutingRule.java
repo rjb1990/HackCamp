@@ -2,9 +2,9 @@
 import java.util.UUID;
 
 class RoutingRule {
-    UUID id;
-    String condition;
-    String destination;
-    int priority;
-    boolean enabled;
+    private UUID id;
+    private String condition;
+    private String destination;
+    private int priority;
+    private boolean enabled;
 }
