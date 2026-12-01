@@ -2,8 +2,9 @@ package service;
 
 import repository.MessageRepository;
 import exception.ExceptionService;
+import model.Message;
 
-class MessageBrokerService {
+public class MessageBrokerService {
 
     private ValidationService validService;
     private RuleEngine ruleEngine;

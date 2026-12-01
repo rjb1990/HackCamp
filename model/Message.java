@@ -10,4 +10,6 @@ public class Message {
     private String payload;
     private MessageStatus status;
     private LocalDateTime recievedAt;
+
+    
 }
