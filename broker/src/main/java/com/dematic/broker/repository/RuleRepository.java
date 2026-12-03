@@ -5,6 +5,9 @@ import java.util.List;
 
 import com.dematic.broker.model.RoutingRule;
 
-public interface RuleRepository {
-    public List<RoutingRule> findAll();
+public class RuleRepository {
+
+    public List<RoutingRule> findAll() {
+        
+    }
 }
