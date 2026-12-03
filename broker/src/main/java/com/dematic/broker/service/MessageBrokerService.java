@@ -15,12 +15,11 @@ public class MessageBrokerService {
         validService = new ValidationService();
         ruleEngine = new RuleEngine();
         exceptionService = new ExceptionService();
-        // Here would be messageRepository in future
+        messageRepository = new MessageRepository();
     }
 
     public void processMessage(Message message) {
-        // For Thursday, this is going to be sending the message
-        // to the MessageRepository
+        messageRepository.save(message);
     }
 
     public void routeMessage(Message message) {
