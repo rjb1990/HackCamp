@@ -12,12 +12,26 @@
 <body style="padding: 10px; gap: 5px;">
     <h1>Dashboard</h1>
 
-    <section id="recent">
+    <section id="all-messages">
         <div class="card" style="padding: 5px;">
-            <h2 class="card-title">Most recent message</h2>
+            <h4 class="card-title">All messages</h2>
             <div>
-                <h3 th:value="@{title}"></h3>
-                <p th:value="@{payload}"></p>
+                <table class="table">
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Payload</th>
+                        <th>Status</th>
+                        <th>Recieved at</th>
+                    </tr>
+                    <tr th:each="message : ${messageList}">
+                        <td th:text="message.id"></td>
+                        <td th:text="message.type"></td>
+                        <td th:text="message.payload"></td>
+                        <td th:text="message.status"></td>
+                        <td th:text="message.recievedAt"></td>
+                    </tr>
+                </table>
             </div>
         </div>
     </section>
