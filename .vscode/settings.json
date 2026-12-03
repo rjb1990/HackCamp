@@ -6,5 +6,6 @@
             "name": "dematic-db",
             "database": "${workspaceFolder:HackCamp}/Database/dematic.db"
         }
-    ]
+    ],
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

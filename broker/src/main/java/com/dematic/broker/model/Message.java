@@ -13,7 +13,7 @@ public class Message {
         id = UUID.randomUUID();
         type = "Order";
         payload = "This is an order!";
-        status = MessageStatus.RECIEVED;
+        status = MessageStatus.RECEIVED;
         recievedAt = LocalDateTime.now();
     }
 
