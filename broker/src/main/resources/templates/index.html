@@ -9,12 +9,17 @@
     <!-- loacl theme for Bootstrap: -->
     <link rel="stylesheet" th:href="@{bootstrap.css}">
 </head>
-<body>
+<body style="padding: 10px; gap: 5px;">
+    <h1>Dashboard</h1>
 
-    <section>
-        <h1>Heading</h1>
-        <p>Text goes here</p>
-        <a class="btn btn-primary">Click me</a>
+    <section id="recent">
+        <div class="card" style="padding: 5px;">
+            <h2 class="card-title">Most recent message</h2>
+            <div>
+                <h3 th:value="@{title}"></h3>
+                <p th:value="@{payload}"></p>
+            </div>
+        </div>
     </section>
     
 </body>
