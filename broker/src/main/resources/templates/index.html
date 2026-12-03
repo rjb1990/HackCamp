@@ -18,19 +18,21 @@
             <div>
                 <table class="table">
                     <tr>
-                        <th>ID</th>
-                        <th>Type</th>
-                        <th>Payload</th>
-                        <th>Status</th>
-                        <th>Recieved at</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Payload</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Recieved at</th>
                     </tr>
-                    <tr th:each="message : ${messageList}">
-                        <td th:text="message.id"></td>
-                        <td th:text="message.type"></td>
-                        <td th:text="message.payload"></td>
-                        <td th:text="message.status"></td>
-                        <td th:text="message.recievedAt"></td>
-                    </tr>
+                    <div style="max-height: 10rem; overflow-y: scroll;">
+                        <tr th:each="message : ${messageList}">
+                            <td th:text="message.id"></td>
+                            <td th:text="message.type"></td>
+                            <td th:text="message.payload"></td>
+                            <td th:text="message.status"></td>
+                            <td th:text="message.recievedAt"></td>
+                        </tr>
+                    </div>
                 </table>
             </div>
         </div>
