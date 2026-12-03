@@ -11,6 +11,12 @@ public class MessageBrokerService {
     private ExceptionService exceptionService;
     private MessageRepository messageRepository;
 
+    public MessageBrokerService() {
+        validService = new ValidationService();
+        ruleEngine = new RuleEngine();
+        exceptionService = new ExceptionService();
+    }
+
     public void processMessage(Message message) {
 
     }
