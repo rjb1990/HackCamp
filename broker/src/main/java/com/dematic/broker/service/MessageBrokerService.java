@@ -1,5 +1,7 @@
 package com.dematic.broker.service;
 
+import org.springframework.stereotype.Service;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -7,7 +9,7 @@ import com.dematic.broker.exception.ExceptionService;
 import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.MessageRepository;
 
-@Service
+@Service 
 public class MessageBrokerService {
 
     private ValidationService validService;
