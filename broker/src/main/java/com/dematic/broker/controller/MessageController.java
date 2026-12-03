@@ -11,11 +11,12 @@ class MessageController {
 
     private MessageBrokerService brokerService;
 
-
-
+    public MessageController() {
+        brokerService = new MessageBrokerService();
+    }
 
     public ResponseEntity receiveMessage(Message message) {
-
+        
     }
 
     public List<ExceptionRecord> listExceptions() {
