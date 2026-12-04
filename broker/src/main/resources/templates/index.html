@@ -26,11 +26,11 @@
                     </tr>
                     <div style="max-height: 10rem; overflow-y: scroll;">
                         <tr th:each="message : ${messageList}">
-                            <td th:text="message.id"></td>
-                            <td th:text="message.type"></td>
-                            <td th:text="message.payload"></td>
-                            <td th:text="message.status"></td>
-                            <td th:text="message.recievedAt"></td>
+                            <td th:text="${message.id}"></td>
+                            <td th:text="${message.type}"></td>
+                            <td th:text="${message.payload}"></td>
+                            <td th:text="${message.status}"></td>
+                            <td th:text="${message.recievedAt}"></td>
                         </tr>
                     </div>
                 </table>
