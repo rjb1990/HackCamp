@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.dematic.broker.DeprecatedAssets.Message;
 import com.dematic.broker.exception.ExceptionService;
-import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.MessageRepository;
 
 @Service 

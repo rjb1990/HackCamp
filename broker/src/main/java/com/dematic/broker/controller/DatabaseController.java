@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.format.DateTimeFormatter;
 
-import com.dematic.broker.model.Message;
+import com.dematic.broker.DeprecatedAssets.Message;
 
 // Jackson: the library that turns JSON text into Java objects
 import tools.jackson.databind.JsonNode;
