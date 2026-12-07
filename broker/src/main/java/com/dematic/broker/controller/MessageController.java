@@ -8,8 +8,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.dematic.broker.service.MessageBrokerService;
+import com.dematic.broker.DeprecatedAssets.Message;
 import com.dematic.broker.model.ExceptionRecord;
-import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.MessageRepository;
 
 import org.springframework.web.bind.annotation.RequestMapping;

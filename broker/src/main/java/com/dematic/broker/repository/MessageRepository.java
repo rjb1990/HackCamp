@@ -8,7 +8,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
-import com.dematic.broker.model.Message;
+import com.dematic.broker.DeprecatedAssets.Message;
 import com.dematic.broker.model.MessageStatus;
 
 @Repository

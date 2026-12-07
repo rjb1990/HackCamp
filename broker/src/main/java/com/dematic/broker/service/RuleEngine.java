@@ -1,6 +1,6 @@
 package com.dematic.broker.service;
 
-import com.dematic.broker.model.Message;
+import com.dematic.broker.DeprecatedAssets.Message;
 
 class RuleEngine {
 

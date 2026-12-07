@@ -11,8 +11,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-// Our own classes
-import com.dematic.broker.model.Message;
+import com.dematic.broker.DeprecatedAssets.Message;
 import com.dematic.broker.service.MessageBrokerService;
 
 // Jackson: the library that turns JSON text into Java objects
