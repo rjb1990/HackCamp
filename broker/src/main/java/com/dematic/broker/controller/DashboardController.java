@@ -1,36 +1,32 @@
 package com.dematic.broker.controller;
 
-import com.dematic.broker.service.MessageBrokerService;
-import com.dematic.broker.feeder.DataFeederService;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.beans.factory.annotation.Value;
 
+@Controller 
 public class DashboardController {
 
     // Fields
-    private final MessageBrokerService brokerService;
-    private final DataFeederService feederService;
+    private final String grafanaUrl;
 
     // Constructor
-    public DashboardController(MessageBrokerService brokerService, DataFeederService feederService) {
-        this.brokerService = brokerService;
-        this.feederService = feederService;
+    public DashboardController(@Value("${broker.grafana.url}") String grafanaUrl) {
+        // Removes blank space from URL
+        this.grafanaUrl = grafanaUrl.replaceAll("/+$", "");
     }
 
     // Methods
-
-    public String index() {
-
+    /**
+     * Attaches grafana to the dashboard
+     * 
+     * @param model
+     * @return index
+     */
+    @GetMapping("/")
+    public String dashboard(Model model) {
+        model.addAttribute("grafanaUrl", grafanaUrl);
+        return "index";
     }
-
-    public StatsDto getStatus() {
-
-    }
-
-    public void startFeeder() {
-
-    }
-
-    public void stopFeeder() {
-
-    }
-
 }
