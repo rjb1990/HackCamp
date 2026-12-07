@@ -1,7 +1,7 @@
 package com.dematic.broker.controller;
 
+import com.dematic.broker.service.DataFeederService;
 import com.dematic.broker.service.MessageBrokerService;
-import com.dematic.broker.feeder.DataFeederService;
 
 class DashboardController {
 
