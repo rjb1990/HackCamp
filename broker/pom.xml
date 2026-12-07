@@ -73,6 +73,11 @@
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
+		<dependency>
+    		<groupId>com.fasterxml.jackson.core</groupId>
+    		<artifactId>jackson-databind</artifactId>
+		</dependency>
+
 		<!-- SQLite driver: lets JDBC open Database/dematic.db -->
 		<dependency>
 			<groupId>org.xerial</groupId>

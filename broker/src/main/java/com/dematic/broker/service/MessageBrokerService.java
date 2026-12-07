@@ -24,8 +24,14 @@ public class MessageBrokerService {
         return messageRepository.findAll();
     }
     
+    /**
+     * What DataFeederService uses to send "made" Messages
+     * out.
+     * 
+     * @param message
+     */
     public void processMessage(Message message) {
-        // messageRepository.save(message);
+        messageRepository.save(message);
     }
 
     public void routeMessage(Message message) {
