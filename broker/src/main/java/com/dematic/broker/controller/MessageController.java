@@ -4,10 +4,11 @@ import java.util.List;
 import java.util.UUID;
 import java.util.Map;
 
-import com.dematic.broker.service.MessageBrokerService;
-
 import tools.jackson.databind.ObjectMapper;
 
+import com.dematic.broker.service.MessageBrokerService;
+import com.dematic.broker.service.AuditService;
+import com.dematic.broker.model.MessageRecord;
 import com.dematic.broker.model.ExceptionRecord;
 import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.MessageRepository;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -43,6 +45,8 @@ public class MessageController {
         this.audit = audit;
         this.objectMapper = objectMapper;
     }
+
+    // Methods
 
     @PostMapping("/messages")
     public String postMethodName(@RequestBody String entity) {
@@ -74,6 +78,21 @@ public class MessageController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Size must be between 1 and 100");
         // Returned paginated list of messages
         return Map.of("items", messages.findRecent(type, status, size, page * size), "page", page, "size", size);
+    }
+    
+    /**
+     * Retrives details of a specific message from its ID.
+     * Returned with message is audit history of message.
+     * 
+     * @param id
+     * @return Map
+     */
+    @GetMapping("/messages/{id}")
+    public Map<String, Object> details(@PathVariable String id) {
+        MessageRecord message = message.findBy(id)
+            // If the message of this ID exists or not
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
+        return Map.of("messages", message, "audit", audit.history(id));
     }
     
 
