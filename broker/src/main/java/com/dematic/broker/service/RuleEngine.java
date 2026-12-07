@@ -1,10 +1,11 @@
 package com.dematic.broker.service;
 
-import com.dematic.broker.DeprecatedAssets.Message;
+import com.dematic.broker.model.RoutingRule;
+import com.dematic.broker.repository.RuleRepository;
+import org.springframework.stereotype.Service;
 
-class RuleEngine {
+import java.util.Optional;
 
-    public RoutingResult evaluate(Message message) {
-        
-    }
-}
+@Service
+public class RuleEngine {
+    private final RuleRepository rules;
