@@ -3,12 +3,19 @@ package com.dematic.broker.controller;
 import com.dematic.broker.service.MessageBrokerService;
 import com.dematic.broker.feeder.DataFeederService;
 
-class DashboardController {
+public class DashboardController {
 
-    private MessageBrokerService brokerService;
-    private DataFeederService feederService;
+    // Fields
+    private final MessageBrokerService brokerService;
+    private final DataFeederService feederService;
 
-    
+    // Constructor
+    public DashboardController(MessageBrokerService brokerService, DataFeederService feederService) {
+        this.brokerService = brokerService;
+        this.feederService = feederService;
+    }
+
+    // Methods
 
     public String index() {
 
