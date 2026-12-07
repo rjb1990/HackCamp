@@ -111,7 +111,7 @@ public class MessageController {
      */
     @GetMapping("/messages/{id}")
     public Map<String, Object> details(@PathVariable String id) {
-        MessageRecord message = message.findBy(id)
+        MessageRecord message = messages.findBy(id)
             // If the message of this ID exists or not
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
         return Map.of("messages", message, "audit", audit.history(id));
