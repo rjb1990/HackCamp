@@ -2,42 +2,80 @@ package com.dematic.broker.controller;
 
 import java.util.List;
 import java.util.UUID;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.servlet.ModelAndView;
+import java.util.Map;
 
 import com.dematic.broker.service.MessageBrokerService;
+
+import tools.jackson.databind.ObjectMapper;
+
 import com.dematic.broker.model.ExceptionRecord;
 import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.MessageRepository;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
-@Controller 
-class MessageController {
 
+
+@RestController 
+@RequestMapping("/api")
+public class MessageController {
+
+    // Fields
     private final MessageBrokerService brokerService;
+    private final MessageRepository messages;
+    private final AuditService audit;
+    private final ObjectMapper objectMapper;
 
-    public MessageController(MessageBrokerService brokerService) {
+    // Constructor
+    public MessageController(MessageBrokerService brokerService, MessageRepository messages, AuditService audit, ObjectMapper objectMapper) {
         this.brokerService = brokerService;
+        this.messages = messages;
+        this.audit = audit;
+        this.objectMapper = objectMapper;
     }
 
-    @GetMapping("/messages")
-    public String getMessages(Model model) {
-        List<Message> list = brokerService.getMessages();
-        model.addAttribute("messageList", list);
-        return "index";
-    }
-
-    public ResponseEntity receiveMessage(Message message) {
+    @PostMapping("/messages")
+    public String postMethodName(@RequestBody String entity) {
+        //TODO: process POST request
         
+        return entity;
     }
+
+    /**
+     * Lists messages with optional filtering of type and or status
+     * with pagination.
+     * 
+     * @param type
+     * @param status
+     * @param page
+     * @param size
+     * @return Map
+     */
+    @GetMapping("/messages")
+    public Map<String, Object> list(@RequestParam(required = false) String type,
+                                    @RequestParam(required = false) String status,
+                                    @RequestParam(defaultValue = "0") int page,
+                                    @RequestParam(defaultValue = "50") int size) {
+        // Checks if pagination is not negative
+        if (page < 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be zero or greater");
+        // Checks if size of pagination is the wanted size; between 1 and 100
+        if (size < 1 || size > 100)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Size must be between 1 and 100");
+        // Returned paginated list of messages
+        return Map.of("items", messages.findRecent(type, status, size, page * size), "page", page, "size", size);
+    }
+    
 
     public List<ExceptionRecord> listExceptions() {
 
@@ -46,5 +84,4 @@ class MessageController {
     public void retryException(UUID id) {
 
     }
-
 }
