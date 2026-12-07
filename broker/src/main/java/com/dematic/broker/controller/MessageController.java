@@ -69,7 +69,7 @@ public class MessageController {
         }
         // If there is a problem with the JSON object
         catch (JsonProcessingException e) {
-            return ResponseEntity.accepted().body(broker.processMalformed(body, e.getOriginalMessage()));
+            return ResponseEntity.accepted().body(brokerService.processMalformed(body, e.getOriginalMessage()));
         }
         // Convert JSON object into an InboundMessage
         // then return the process of the message
