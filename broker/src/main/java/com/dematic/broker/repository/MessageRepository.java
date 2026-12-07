@@ -12,28 +12,39 @@ import org.springframework.stereotype.Repository;
 import com.dematic.broker.model.MessageRecord;
 import com.dematic.broker.model.MessageStatus;
 
+/**
+ * 
+ * MessageRepository
+ * 
+ * The problem with this right now is that I'm not sure if
+ * I need to make a Jdbc template that we use for the
+ * queries of the databases.
+ * 
+ * If I am to use a jdbc template then that would have to
+ * set up in the appConfig file, as well as application.properties.
+ * 
+ * But looking at how DatabaseController works, connects to
+ * the Messages table without having this template.
+ * 
+ * I'm gonna assume that I need a jdbc template but then why
+ * doesn't DatabaseController use it (I guess it exists before
+ * a jdbc template is made???)
+ */
+
 @Repository
-public class MessageRepository 
-{
-    @NonNull // Indicates that the ROW_MAPPER field should never be null
-    private static final RowMapper<MessageRecord> ROW_MAPPER = (rs, row) -> new MessageRecord(
-        rs.getString("id"),
-        rs.getString("type"),
-        rs.getString("source"),
-        rs.getString("payload"),
-        MessageStatus.valueOf(rs.getString("status")),
-        rs.getString("destination"),
-        rs.getString("recievedAt"),
-        rs.getString("processedAt"),
-        rs.getLong("processedDuration")
-    );
-    private final JdbcTemplate jdbc;
+public class MessageRepository {
 
-    public MessageRepository(JdbcTemplate jdbc)
-    {
-        this.jdbc = jdbc;
+    /**
+     * Inserts into Message table a Message
+     * 
+     * @param message
+     * @return Message
+     */
+    public Message save(Message message) {
+        // This is going to be SQL query that inserts into
+        // Messages table the param message
     }
-
+  
     public long insert(String type, String payload, String recievedAt) {
         // Insert a new message record
         jdbc.update("INSERT INTO messages (type, payload, status, receivedAt) VALUES (?, ?, 'RECEIVED', ?)",
@@ -49,6 +60,16 @@ public class MessageRepository
             return jdbc.query("SELECT * FROM messages ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER); // Query all messages if no type filter is provided
         }
         return jdbc.query("SELECT * FROM messages WHERE type = ? ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER, type); // Query messages filtered by type
+    public List<Message> findAll() {
+        // This is going to be SQL query that selects
+        // all from Messages table
+
+        // Message msg_1 = new Message();
+        // Message msg_2 = new Message();
+        // List<Message> list = new ArrayList<Message>();
+        // list.add(msg_1);
+        // list.add(msg_2);
+        // return list;
     }
 
     public Optional<MessageRecord> findById(String id) {
