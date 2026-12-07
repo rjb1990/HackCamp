@@ -4,16 +4,21 @@ import java.util.List;
 import java.util.UUID;
 import java.util.Map;
 
-import tools.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import com.dematic.broker.service.MessageBrokerService;
 import com.dematic.broker.service.AuditService;
 import com.dematic.broker.model.MessageRecord;
+import com.dematic.broker.model.ProcessingResult;
 import com.dematic.broker.model.ExceptionRecord;
 import com.dematic.broker.model.Message;
+import com.dematic.broker.model.InboundMessage;
 import com.dematic.broker.repository.MessageRepository;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,9 +29,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
-
-
-
 
 @RestController 
 @RequestMapping("/api")
@@ -48,11 +50,31 @@ public class MessageController {
 
     // Methods
 
+    /**
+     * Receives a new message and processes it through MessageBrokerService.
+     * If there is a problem with the body converting to a JSON object, it
+     * is still processed but as malformed.
+     * 
+     * @param body
+     * @return ResponseEntity<ProcessingResult>
+     */
     @PostMapping("/messages")
-    public String postMethodName(@RequestBody String entity) {
-        //TODO: process POST request
-        
-        return entity;
+    public ResponseEntity<ProcessingResult> receive(@RequestBody String body) {
+        JsonNode json;
+        try {
+            json = ObjectMapper.readTree(body);
+            // Checks if the request body is a JSON object
+            if (json == null || !json.isObject())
+                return ResponseEntity.accepted().body(brokerService.processMalformed(body, "Request body must be a JSON object"));
+        }
+        // If there is a problem with the JSON object
+        catch (JsonProcessingException e) {
+            return ResponseEntity.accepted().body(broker.processMalformed(body, e.getOriginalMessage()));
+        }
+        // Convert JSON object into an InboundMessage
+        // then return the process of the message
+        InboundMessage incoming = objectMapper.convertValue(json, InboundMessage.class);
+        return ResponseEntity.status(HttpStatus.CREATED).body(brokerService.process(incoming));
     }
 
     /**
