@@ -1,14 +1,16 @@
 package com.dematic.broker.repository;
 // Repository for managing exception records in the database
 // Provides methods to insert, query, and update exception records
-import com.dematic.broker.model.ExceptionRecord;
-import com.dematic.broker.model.ExceptionStatus;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;
-import java.util.List;
-import java.util.Optional;
+
+import com.dematic.broker.model.ExceptionRecord;
+import com.dematic.broker.model.ExceptionStatus;
 
 @Repository
 public class ExceptionRepository 
@@ -16,13 +18,13 @@ public class ExceptionRepository
     @NonNull // Indicates that the ROW_MAPPER field should never be null
     private static final RowMapper<ExceptionRecord> ROW_MAPPER = (rs, row) -> new ExceptionRecord(
             rs.getLong("id"), 
-            rs.getString("message_id"), 
+            rs.getString("messageId"), 
             rs.getString("reason"), // Map the result set columns to the ExceptionRecord constructor
             ExceptionStatus.valueOf(rs.getString("status")), 
-            rs.getString("ai_suggestion"), // Map the status and AI suggestion columns
-            rs.getString("corrected_payload"), 
-            rs.getString("created_at"), 
-            rs.getString("resolved_at")); // Map the corrected payload, creation, and resolution timestamps
+            rs.getString("aiSuggestion"), // Map the status and AI suggestion columns
+            rs.getString("correctedPayload"), 
+            rs.getString("createdAt"), 
+            rs.getString("resolvedAt")); // Map the corrected payload, creation, and resolution timestamps
     private final JdbcTemplate jdbc; // JDBC template for executing SQL queries and updates against the database
 
     public ExceptionRepository(JdbcTemplate jdbc) 
@@ -33,9 +35,9 @@ public class ExceptionRepository
     public long insert(String messageId, String reason, String createdAt) 
     {
         // Insert a new exception record with the given message ID, reason, and creation timestamp, defaulting status to 'OPEN'
-        jdbc.update("INSERT INTO exceptions (message_id, reason, status, created_at) VALUES (?, ?, 'OPEN', ?)",
+        jdbc.update("INSERT INTO exceptions (messageId, reason, status, createdAt) VALUES (?, ?, 'OPEN', ?)",
                 messageId, reason, createdAt); // Execute the insert query with the provided parameters
-        return jdbc.queryForObject("SELECT MAX(id) FROM exceptions WHERE message_id = ?", Long.class, messageId); 
+        return jdbc.queryForObject("SELECT MAX(id) FROM exceptions WHERE messageId = ?", Long.class, messageId); 
         // Return the ID of the newly inserted exception record (Will currently bring out a NullPointer warning - Ignore right now.)
     }
 
@@ -43,9 +45,9 @@ public class ExceptionRepository
     {
         if (status == null || status.isBlank()) 
         {
-            return jdbc.query("SELECT * FROM exceptions ORDER BY created_at DESC LIMIT 200", ROW_MAPPER); // Query all exceptions if no status filter is provided
+            return jdbc.query("SELECT * FROM exceptions ORDER BY createdAt DESC LIMIT 200", ROW_MAPPER); // Query all exceptions if no status filter is provided
         }
-        return jdbc.query("SELECT * FROM exceptions WHERE status = ? ORDER BY created_at DESC LIMIT 200", ROW_MAPPER, status); // Query exceptions filtered by status
+        return jdbc.query("SELECT * FROM exceptions WHERE status = ? ORDER BY createdAt DESC LIMIT 200", ROW_MAPPER, status); // Query exceptions filtered by status
     }
 
     public Optional<ExceptionRecord> findById(long id) 
@@ -56,7 +58,7 @@ public class ExceptionRepository
 
     public boolean resolve(long id, ExceptionStatus status, String resolvedAt) 
     {
-        return jdbc.update("UPDATE exceptions SET status = ?, resolved_at = ? WHERE id = ? AND status = 'OPEN'", 
+        return jdbc.update("UPDATE exceptions SET status = ?, resolvedAt = ? WHERE id = ? AND status = 'OPEN'", 
         // Update the status and resolved_at timestamp for the exception if it is currently 'OPEN'
                 status.name(), resolvedAt, id) == 1; 
                 // Return true if exactly one row was updated, indicating success
@@ -64,7 +66,7 @@ public class ExceptionRepository
 
     public void setCorrectedPayload(long id, String payload) 
     {
-        jdbc.update("UPDATE exceptions SET corrected_payload = ? WHERE id = ? AND status = 'OPEN'", payload, id); 
+        jdbc.update("UPDATE exceptions SET correctedPayload = ? WHERE id = ? AND status = 'OPEN'", payload, id); 
         // Update the corrected_payload for the exception if it is currently 'OPEN'
     }
 
@@ -75,7 +77,7 @@ public class ExceptionRepository
 
     public void setAiSuggestion(long id, String suggestion) 
     {
-        jdbc.update("UPDATE exceptions SET ai_suggestion = ? WHERE id = ? AND status = 'OPEN'", suggestion, id);
+        jdbc.update("UPDATE exceptions SET aiSuggestion = ? WHERE id = ? AND status = 'OPEN'", suggestion, id);
         // Update the ai_suggestion for the exception if it is currently 'OPEN'
     }
 
