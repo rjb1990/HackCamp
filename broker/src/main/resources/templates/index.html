@@ -13,28 +13,32 @@
     <h1>Dashboard</h1>
 
     <section id="all-messages">
-        <div class="card" style="padding: 5px;">
+        <div class="card" style="padding: 10px;"> <!-- width: min-content; -->
             <h4 class="card-title">All messages</h2>
-            <div>
-                <table class="table">
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Type</th>
-                        <th scope="col">Payload</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Recieved at</th>
-                    </tr>
-                    <div style="max-height: 10rem; overflow-y: scroll;">
-                        <tr th:each="message : ${messageList}">
+
+            <div style="height: 250px; overflow-y: scroll;"> <!-- width: min-content; -->
+                <table class="table" style="border-spacing: 15px 0;">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Payload</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Recieved at</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="message : ${messageList}" style="text-wrap-mode: nowrap;">
                             <td th:text="${message.id}"></td>
                             <td th:text="${message.type}"></td>
                             <td th:text="${message.payload}"></td>
                             <td th:text="${message.status}"></td>
                             <td th:text="${message.recievedAt}"></td>
                         </tr>
-                    </div>
+                    </tbody>
                 </table>
             </div>
+
         </div>
     </section>
     
