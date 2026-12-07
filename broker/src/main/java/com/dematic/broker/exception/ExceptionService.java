@@ -1,9 +1,9 @@
 
 package com.dematic.broker.exception;
 
+import com.dematic.broker.DeprecatedAssets.Message;
 import com.dematic.broker.model.ExceptionRecord;
 import com.dematic.broker.model.InferenceResult;
-import com.dematic.broker.model.Message;
 import com.dematic.broker.repository.ExceptionRepository;
 
 public class ExceptionService {

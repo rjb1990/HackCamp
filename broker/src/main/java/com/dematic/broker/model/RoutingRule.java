@@ -1,18 +1,18 @@
-
 package com.dematic.broker.model;
-
-import java.util.UUID;
-import com.dematic.broker.model.Message;
-public class RoutingRule {
-    private UUID id;
-    private String condition;
-    private String destination;
-    private int priority;
-    private boolean enabled;
-}
-public getMessageOrder(Message message)
+// Record representing a routing rule for messages, including its condition, destination, priority, and enabled status.
+public record RoutingRule(
+    long id,
+    String name, 
+    String messageType,
+    String destination,
+    int priority,
+    boolean enabled) 
 {
-    Message.getType()
-    if Type = "Order" 
-
+    // Record representing a routing rule for messages.
+    // id: Unique identifier for the routing rule.
+    // name: Name of the routing rule.
+    // messageType: Type of message the rule applies to.
+    // destination: Destination to route the message to.
+    // priority: Priority of the routing rule.
+    // enabled: Whether the routing rule is enabled.
 }
