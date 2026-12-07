@@ -19,7 +19,7 @@ import com.dematic.broker.model.MessageStatus;
  * I need to make a Jdbc template that we use for the
  * queries of the databases.
  * 
- * If I am to use a jdb template then that would have to
+ * If I am to use a jdbc template then that would have to
  * set up in the appConfig file, as well as application.properties.
  * 
  * But looking at how DatabaseController works, connects to
