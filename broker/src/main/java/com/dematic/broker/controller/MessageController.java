@@ -116,13 +116,4 @@ public class MessageController {
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
         return Map.of("messages", message, "audit", audit.history(id));
     }
-    
-
-    public List<ExceptionRecord> listExceptions() {
-
-    }
-
-    public void retryException(UUID id) {
-
-    }
 }
