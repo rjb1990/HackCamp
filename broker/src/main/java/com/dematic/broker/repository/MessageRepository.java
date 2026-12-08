@@ -32,7 +32,7 @@ public class MessageRepository  // Repository for managing message records in th
   
     public long insert(String type, String payload, String recievedAt) {
         // Insert a new message record
-        jdbc.update("INSERT INTO messages (type, payload, status, receivedAt) VALUES (?, ?, 'RECEIVED', ?)",
+        jdbc.update("INSERT INTO messages (type, payload, status, received_at) VALUES (?, ?, 'RECEIVED', ?)",
             type, payload, recievedAt
         ); // Execute the insert query with the provided parameters
         return jdbc.queryForObject("SELECT MAX(id) FROM messages WHERE payload = ?", Long.class, payload); 
@@ -62,9 +62,9 @@ public class MessageRepository  // Repository for managing message records in th
     public List<MessageRecord> findAll(String type) {
         if (type == null) 
         {
-            return jdbc.query("SELECT * FROM messages ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER); // Query all messages if no type filter is provided
+            return jdbc.query("SELECT * FROM messages ORDER BY recieved_at DESC LIMIT 200", ROW_MAPPER); // Query all messages if no type filter is provided
         }
-        return jdbc.query("SELECT * FROM messages WHERE type = ? ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER, type); // Query messages filtered by type
+        return jdbc.query("SELECT * FROM messages WHERE type = ? ORDER BY recieved_at DESC LIMIT 200", ROW_MAPPER, type); // Query messages filtered by type
     }
 
     public boolean exists(String id)
@@ -129,7 +129,7 @@ public class MessageRepository  // Repository for managing message records in th
         // No additional fields or methods are needed as the record automatically provides accessors for its components.
     }
     public Optional<MessageRecord> findRecent() {
-        return jdbc.query("SELECT * FROM message ORDER BY recievedAt DESC LIMIT 1", ROW_MAPPER).stream().findFirst();
+        return jdbc.query("SELECT * FROM message ORDER BY recieved_at DESC LIMIT 1", ROW_MAPPER).stream().findFirst();
         // Query the latest message and return it as an Optional
     }
 
