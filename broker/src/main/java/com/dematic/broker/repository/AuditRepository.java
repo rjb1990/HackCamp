@@ -37,6 +37,7 @@ public class AuditRepository {
     public List<AuditRecord> findForMessage(String messageId) 
     {
         // Query the audit_log table for records matching the given messageId, ordered by created_at,
+        return jdbc.query("SELECT * FROM audit_log ORDER BY created_at DESC WHERE message_id = ?", ROW_MAPPER, messageId);
         // Return the list of AuditRecord objects for the given messageId
         // Use jdbc.query to execute the SQL query and map the result set to AuditRecord objects
     }
