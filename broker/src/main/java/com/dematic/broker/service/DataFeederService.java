@@ -139,7 +139,7 @@ public class DataFeederService
     {
         generated.incrementAndGet();
         ProcessingResult result = broker.process(message);
-        if (result.status().name().equals("DELIVERED")) delivered.incrementAndGet();
+        if (result.messageStatus().name().equals("DELIVERED")) delivered.incrementAndGet();
         else exceptions.incrementAndGet();
         return result;
     }
