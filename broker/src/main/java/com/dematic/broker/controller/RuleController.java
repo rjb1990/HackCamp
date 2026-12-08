@@ -3,15 +3,19 @@ package com.dematic.broker.controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.dematic.broker.model.RoutingRule;
 import com.dematic.broker.repository.RuleRepository;
+import com.dematic.broker.service.EndpointService;
 
 @RestController
 @RequestMapping("/api/rules")
@@ -33,9 +37,6 @@ public class RuleController {
      */
     @GetMapping
     public List<RoutingRule> list() {
-        // Am I insane or is this all that is needed for this?
-        // Probably needs some checks to make sure that the list
-        // given is as we want it??? maybe?? idk
         return rules.findAll();
     }
 
@@ -49,13 +50,15 @@ public class RuleController {
      */
     @PutMapping("/{id}")
     public Map<String, Object> update(@PathVariable long id, @RequestBody RuleUpdate update) {
-        // Update method returns true if udpate was successful,
-        // false if was not successful
-
-        // This could use a ResourceNotFoundException instead but idk
-        Boolean check = rules.update(id, update.priority(), update.enabled(), update.destination());
-        if (!check)
-            return Map.of("updated", false);
+        // Checks if the boundary of priority is within range
+        if (update.priority() < 0 || update.priority() > 1000)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Priority must be between 0 and 1000.");
+        // Checks if the destination is real
+        if (!EndpointService.DESTINATIONS.contains(update.destination()))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Destination is not supported.");
+        // Checks if the table actually gets updated
+        if (!rules.update(id, update.priority(), update.enabled(), update.destination()))
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Routing rule not found.");
         return Map.of("updated", true);
     }
 
@@ -67,8 +70,6 @@ public class RuleController {
      * @param destination
      */
     public record RuleUpdate(int priority, boolean enabled, String destination) {
-        // I have no idea if anything needs to go here
-        // because records don't have setters and I don't
-        // really know the purpose of this method honestly.
+        
     }
 }
