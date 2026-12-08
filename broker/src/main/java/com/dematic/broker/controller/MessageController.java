@@ -7,16 +7,15 @@ import java.util.Map;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import com.dematic.broker.service.MessageBrokerService;
 import com.dematic.broker.service.AuditService;
 import com.dematic.broker.model.MessageRecord;
 import com.dematic.broker.model.ProcessingResult;
 import com.dematic.broker.model.ExceptionRecord;
-import com.dematic.broker.model.Message;
+import com.dematic.broker.model.MessageRecord;
+import com.dematic.broker.model.MessageStatus;
 import com.dematic.broker.model.InboundMessage;
 import com.dematic.broker.repository.MessageRepository;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +40,8 @@ public class MessageController {
     private final ObjectMapper objectMapper;
 
     // Constructor
-    public MessageController(MessageBrokerService brokerService, MessageRepository messages, AuditService audit, ObjectMapper objectMapper) {
+    public MessageController(MessageBrokerService brokerService, MessageRepository messages, AuditService audit, ObjectMapper objectMapper) 
+    {
         this.brokerService = brokerService;
         this.messages = messages;
         this.audit = audit;
@@ -59,10 +59,11 @@ public class MessageController {
      * @return ResponseEntity<ProcessingResult>
      */
     @PostMapping("/messages")
-    public ResponseEntity<ProcessingResult> receive(@RequestBody String body) {
+    public ResponseEntity<ProcessingResult> receive(@RequestBody String body) 
+    {
         JsonNode json;
         try {
-            json = ObjectMapper.readTree(body);
+            json = objectMapper.readTree(body);
             // Checks if the request body is a JSON object
             if (json == null || !json.isObject())
                 return ResponseEntity.accepted().body(brokerService.processMalformed(body, "Request body must be a JSON object"));
@@ -91,7 +92,8 @@ public class MessageController {
     public Map<String, Object> list(@RequestParam(required = false) String type,
                                     @RequestParam(required = false) String status,
                                     @RequestParam(defaultValue = "0") int page,
-                                    @RequestParam(defaultValue = "50") int size) {
+                                    @RequestParam(defaultValue = "50") int size) 
+    {
         // Checks if pagination is not negative
         if (page < 0)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Page must be zero or greater");
@@ -110,7 +112,8 @@ public class MessageController {
      * @return Map
      */
     @GetMapping("/messages/{id}")
-    public Map<String, Object> details(@PathVariable String id) {
+    public Map<String, Object> details(@PathVariable String id) 
+    {
         MessageRecord message = messages.findBy(id)
             // If the message of this ID exists or not
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
