@@ -14,10 +14,26 @@ import com.dematic.broker.model.MessageStatus;
 
 @Repository
 public class MessageRepository {
+    @NonNull // Indicates that the ROW_MAPPER field should never be null
+    private static final RowMapper<MessageRecord> ROW_MAPPER = (rs, row) -> new MessageRecord(
+        rs.getString("id"),
+        rs.getString("type"),
+        rs.getString("source"),
+        rs.getString("payload"),
+        MessageStatus.valueOf(rs.getString("status")),
+        rs.getString("destination"),
+        rs.getString("recievedAt"),
+        rs.getString("processedAt"),
+        rs.getLong("processedDuration")
+    );
+    private final JdbcTemplate jdbc;
 
-    public Message save(Message message) {
-
+    public MessageRepository(JdbcTemplate jdbc) 
+    {
+        this.jdbc = jdbc; // Initialize the JDBC template with the provided instance
     }
+
+    // public MessageRecord save(MessageRecord message) {}
   
     public long insert(String type, String payload, String recievedAt) {
         // Insert a new message record
@@ -34,8 +50,7 @@ public class MessageRepository {
             return jdbc.query("SELECT * FROM messages ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER); // Query all messages if no type filter is provided
         }
         return jdbc.query("SELECT * FROM messages WHERE type = ? ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER, type); // Query messages filtered by type
-    public List<Message> findAll() {
-
+    // public List<Message> findAll() {}
     }
 
     public Optional<MessageRecord> findById(String id) {
