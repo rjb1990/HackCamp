@@ -11,16 +11,25 @@ import com.dematic.broker.service.StatsService;
 @RequestMapping("/api")
 public class StatsController 
 {
+    // Fields
     private final StatsService stats;
 
+    // Constructor
     public StatsController(StatsService stats) 
     {
         this.stats = stats;
     }
 
+    // Methods
+    /**
+     * Generates the stats of the system.
+     * 
+     * @return DashboardStats
+     */
     @GetMapping("/stats")
     public DashboardStats stats() 
     {
+        // No clue if this needs anymore or not???
         return stats.snapshot();
     }
 }
