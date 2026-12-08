@@ -4,5 +4,6 @@ public enum ExceptionStatus { // Possible statuses for an exception record.
     OPEN,
     ANALYSED,
     RETRY,
-    RESOLVED
+    RESOLVED,
+    REJECTED
 }

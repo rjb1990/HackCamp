@@ -149,7 +149,7 @@ public class MessageBrokerService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Only open exceptions can be retried");
         }
         // Load the message associated with this exception; a missing record indicates inconsistent state.
-        MessageRecord original = messages.findById(exception.messageId())
+        MessageRecord original = messages.findById(exception.messageID())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
         // Use the original stored body only when neither a new correction nor a saved correction exists.
         boolean usingOriginal = (correctedPayload == null || correctedPayload.isBlank())
@@ -201,13 +201,13 @@ public class MessageBrokerService {
         var exception = exceptions.findById(exceptionId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Exception not found"));
         // Resolve atomically as rejected; a false result means another action already closed it.
-        if (!exceptions.resolve(exceptionId, com.hackcamp.broker.model.ExceptionStatus.REJECTED, Instant.now().toString())) {
+        if (!exceptions.resolve(exceptionId, com.dematic.broker.model.ExceptionStatus.REJECTED, Instant.now().toString())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Exception is no longer open");
         }
         // Mark the related message rejected with no delivery destination and no processing duration.
-        messages.updateProcessing(exception.messageId(), MessageStatus.REJECTED, null, Instant.now().toString(), 0);
+        messages.updateProcessing(exception.messageID(), MessageStatus.REJECTED, null, Instant.now().toString(), 0);
         // Preserve the operator's decision in the message audit trail.
-        audit.record(exception.messageId(), "REJECTED", "Operator rejected exception " + exceptionId);
+        audit.record(exception.messageID(), "REJECTED", "Operator rejected exception " + exceptionId);
     }
 
     /**
@@ -251,7 +251,7 @@ public class MessageBrokerService {
         messages.updateProcessing(id, MessageStatus.DELIVERED, rule.destination(), processed.toString(), elapsed);
         // A successful retry closes the exception that initiated it.
         if (exceptionId != null) exceptions.resolve(exceptionId,
-                com.hackcamp.broker.model.ExceptionStatus.RESOLVED, processed.toString());
+                com.dematic.broker.model.ExceptionStatus.RESOLVED, processed.toString());
         // Record delivery and return the successful processing result.
         audit.record(id, "DELIVERED", "Delivered to " + rule.destination());
         return new ProcessingResult(id, MessageStatus.DELIVERED, rule.destination(), null);
