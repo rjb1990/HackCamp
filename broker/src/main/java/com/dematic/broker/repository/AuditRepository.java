@@ -27,8 +27,11 @@ public class AuditRepository {
 
     public void record(String messageId, String action, String details, String createdAt) {
         // Insert a new record into the audit_log table
-        // Use jdbc.update to execute the SQL insert statement
-        // Execute the SQL insert statement using jdbc.update
+        jdbc.update("INSERT INTO audit_log (message_id, action, details, created_at) VALUES (?, ?, ?, ?)",
+            messageId, action, details, createdAt
+         ); // Execute the SQL insert statement using jdbc.update
+        //  return jdbc.queryForObject("SELECT MAX(id) FROM audit_log WHERE created_at = ?", Long.class, createdAt); 
+        //  // Return the ID
     }
 
     public List<AuditRecord> findForMessage(String messageId) 
