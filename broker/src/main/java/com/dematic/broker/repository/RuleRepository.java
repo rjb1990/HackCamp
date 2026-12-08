@@ -34,7 +34,7 @@ public class RuleRepository
         // Query all routing rules ordered by priority and name
         // Use jdbc.query to execute the SQL query and map the result set to RoutingRule objects
         // Return the list of RoutingRule objects for all routing rules
-        
+        return jdbc.query("SELECT * FROM routing_rules ORDER BY priority DESC, name", ROW_MAPPER);
     }
 
     public Optional<RoutingRule> findEnabledByType(String type) 
@@ -42,6 +42,7 @@ public class RuleRepository
         // Query the routing_rules table for the enabled rule matching the given message type, ordered by priority
         // Use jdbc.query to execute the SQL query and map the result set to RoutingRule objects
         // Return the first RoutingRule object as an Optional
+        return jdbc.query("SELECT * FROM routing_rules ORDER BY priority DESC WHERE enabled = 1 AND type = ?", ROW_MAPPER, type).stream().findFirst();
     }
 
     public boolean update(long id, int priority, boolean enabled, String destination) 
