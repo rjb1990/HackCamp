@@ -1,12 +1,24 @@
 package com.dematic.broker.repository;
 
 import com.dematic.broker.model.AuditRecord;
+
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
 public class AuditRepository {
+    private static final RowMapper<AuditRecord> ROW_MAPPER = (rs, row) -> // Maps a ResultSet row to an AuditRecord object.
+    {
+        return new AuditRecord( // Constructs a new AuditRecord with the retrieved values.
+                rs.getLong("id"), 
+                rs.getString("message_id"), 
+                rs.getString("action"), 
+                rs.getString("details"), 
+                rs.getString("created_at")
+            ); // Returns the constructed AuditRecord.
+    };
     private final JdbcTemplate jdbc;
 
     public AuditRepository(JdbcTemplate jdbc) {
