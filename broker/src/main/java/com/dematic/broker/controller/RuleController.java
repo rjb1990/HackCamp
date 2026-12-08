@@ -15,32 +15,60 @@ import com.dematic.broker.repository.RuleRepository;
 
 @RestController
 @RequestMapping("/api/rules")
-public class RuleController 
-{
+public class RuleController {
+
+    // Fields
     private final RuleRepository rules;
 
-    public RuleController(RuleRepository rules) 
-    {
+    // Constructor
+    public RuleController(RuleRepository rules) {
         this.rules = rules;
     }
 
+    // Methods
+    /**
+     * Returns a list of all the routing rules.
+     * 
+     * @return List
+     */
     @GetMapping
-    public List<RoutingRule> list() 
-    {
+    public List<RoutingRule> list() {
+        // Am I insane or is this all that is needed for this?
+        // Probably needs some checks to make sure that the list
+        // given is as we want it??? maybe?? idk
         return rules.findAll();
     }
 
+    /**
+     * Updates a rule in the routing table with new details.
+     * Updating priority, enabled and destination.
+     * 
+     * @param id
+     * @param update
+     * @return Map
+     */
     @PutMapping("/{id}")
-    public Map<String, Object> update(@PathVariable long id, @RequestBody RuleUpdate update) 
-    {
-        // if statements to validate the update fields can be added here
-        // the actual update logic can be implemented here, for example:
-        // rules.update(id, update.priority(), update.enabled(), update.destination());
+    public Map<String, Object> update(@PathVariable long id, @RequestBody RuleUpdate update) {
+        // Update method returns true if udpate was successful,
+        // false if was not successful
+
+        // This could use a ResourceNotFoundException instead but idk
+        Boolean check = rules.update(id, update.priority(), update.enabled(), update.destination());
+        if (!check)
+            return Map.of("updated", false);
         return Map.of("updated", true);
     }
 
-    public record RuleUpdate(int priority, boolean enabled, String destination) 
-    {
-        
+    /**
+     * Used by update to set new attributes of RoutingRule record.
+     * 
+     * @param priority
+     * @param enabled
+     * @param destination
+     */
+    public record RuleUpdate(int priority, boolean enabled, String destination) {
+        // I have no idea if anything needs to go here
+        // because records don't have setters and I don't
+        // really know the purpose of this method honestly.
     }
 }
