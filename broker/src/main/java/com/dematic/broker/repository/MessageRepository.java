@@ -39,6 +39,16 @@ public class MessageRepository  // Repository for managing message records in th
         // Return the ID of the newly inserted message record (Will currently bring out a NullPointer warning - Ignore right now.)
     }
 
+    // Method used by MessageBrokerService
+    public long insert(String id, String type, String source, String payload, String recievedAt) {
+        // Insert a new message record
+        jdbc.update("INSERT INTO messages (id, type, source, payload, status, received_at) VALUES (?, ?, ?, ?, 'RECEIVED', ?)",
+            id, type, source, payload, recievedAt
+        ); // Execute the insert query with the provided parameters
+        return jdbc.queryForObject("SELECT MAX(id) FROM messages WHERE payload = ?", Long.class, payload); 
+        // Return the ID of the newly inserted message record (Will currently bring out a NullPointer warning - Ignore right now.)
+    }
+
     public void updateProcessing(String id, MessageStatus status, String destination, String processedAt, long elapsedMS) 
     {
         // Update the processing details of a message record
