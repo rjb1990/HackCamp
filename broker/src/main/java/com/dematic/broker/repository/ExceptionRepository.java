@@ -21,7 +21,7 @@ public class ExceptionRepository
             rs.getString("message_id"), 
             rs.getString("reason"), // Map the result set columns to the ExceptionRecord constructor
             ExceptionStatus.valueOf(rs.getString("status")), 
-            rs.getString("aiSuggestion"), // Map the status and AI suggestion columns
+            rs.getString("ai_suggestion"), // Map the status and AI suggestion columns
             rs.getString("corrected_payload"), 
             rs.getString("created_at"), 
             rs.getString("resolved_at")); // Map the corrected payload, creation, and resolution timestamps
