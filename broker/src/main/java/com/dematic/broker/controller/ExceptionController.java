@@ -45,7 +45,7 @@ public class ExceptionController
     public Map<String, Object> list(@RequestParam(required = false) String status)
     {
         // Not sure how these Maps should be formatted?
-        return Map.of("exceptions", exceptions.findAll(status), "status", status);
+        return Map.of("items", exceptions.findAll(status), "status", status);
     }
 
     /**
