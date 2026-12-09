@@ -75,11 +75,11 @@ public class ExceptionRepository
         // Update the reason for the exception if it is currently 'OPEN'
     }
 
-    public void setAiSuggestion(long id, String suggestion) 
-    {
-        jdbc.update("UPDATE exceptions SET ai_suggestion = ? WHERE id = ? AND status = 'OPEN'", suggestion, id);
-        // Update the ai_suggestion for the exception if it is currently 'OPEN'
-    }
+    // public void setAiSuggestion(long id, String suggestion) 
+    // {
+    //     jdbc.update("UPDATE exceptions SET aiSuggestion = ? WHERE id = ? AND status = 'OPEN'", suggestion, id);
+    //     // Update the ai_suggestion for the exception if it is currently 'OPEN'
+    // }
 
     public List<ReasonCount> reasonCounts() 
     {

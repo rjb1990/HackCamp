@@ -1,0 +1,133 @@
+{
+  "uid": "broker-overview",
+  "title": "Message Broker",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-12h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Message throughput per rolling hour",
+      "description": "Approximate message counts over a rolling hour. History begins when Prometheus starts scraping.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "broker-prometheus"
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(broker_messages_received_total{job=\"broker\"}[1h]))",
+          "legendFormat": "Received",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(increase(broker_messages_delivered_total{job=\"broker\"}[1h]))",
+          "legendFormat": "Delivered",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Received" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#1263bd" } }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Delivered" },
+            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "#e6a700" } }]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "calcs": [] },
+        "tooltip": { "mode": "multi", "sort": "none" }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Delivered messages by endpoint",
+      "type": "piechart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "broker-prometheus"
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 9 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (destination) (broker_messages_delivered_by_destination_total{job=\"broker\"}) > 0",
+          "legendFormat": "{{destination}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [],
+        "legend": { "displayMode": "list", "placement": "right", "values": ["value", "percent"] },
+        "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" },
+        "tooltip": { "mode": "single", "sort": "none" }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Open exceptions by reason",
+      "description": "Related reasons are grouped into bounded categories; message details are not exposed in metric labels.",
+      "type": "piechart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "broker-prometheus"
+      },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 9 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (reason) (broker_exceptions_open{job=\"broker\"}) > 0",
+          "legendFormat": "{{reason}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": { "mode": "palette-classic" }
+        },
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [],
+        "legend": { "displayMode": "list", "placement": "right", "values": ["value", "percent"] },
+        "reduceOptions": { "values": false, "calcs": ["lastNotNull"], "fields": "" },
+        "tooltip": { "mode": "single", "sort": "none" }
+      }
+    }
+  ]
+}

@@ -3,7 +3,6 @@ package com.dematic.broker.controller;
 import java.util.List;
 import java.util.UUID;
 import java.util.Map;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -114,7 +113,7 @@ public class MessageController {
     @GetMapping("/messages/{id}")
     public Map<String, Object> details(@PathVariable String id) 
     {
-        MessageRecord message = messages.findBy(id)
+        MessageRecord message = messages.findById(id)
             // If the message of this ID exists or not
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
         return Map.of("messages", message, "audit", audit.history(id));

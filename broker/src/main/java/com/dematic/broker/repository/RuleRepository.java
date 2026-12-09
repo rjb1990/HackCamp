@@ -31,24 +31,21 @@ public class RuleRepository
 
     public List<RoutingRule> findAll() 
     {
-        // Query all routing rules ordered by priority and name
-        // Use jdbc.query to execute the SQL query and map the result set to RoutingRule objects
-        // Return the list of RoutingRule objects for all routing rules
-        return jdbc.query("SELECT * FROM routing_rules ORDER BY priority DESC, name", ROW_MAPPER);
+        return jdbc.query("SELECT * FROM routing_rules ORDER BY priority DESC, name",
+                (rs, row) -> new RoutingRule(rs.getLong("id"), rs.getString("name"), rs.getString("message_type"),
+                        rs.getString("destination"), rs.getInt("priority"), rs.getInt("enabled") == 1));
     }
 
     public Optional<RoutingRule> findEnabledByType(String type) 
     {
-        // Query the routing_rules table for the enabled rule matching the given message type, ordered by priority
-        // Use jdbc.query to execute the SQL query and map the result set to RoutingRule objects
-        // Return the first RoutingRule object as an Optional
-        return jdbc.query("SELECT * FROM routing_rules ORDER BY priority DESC WHERE enabled = 1 AND type = ?", ROW_MAPPER, type).stream().findFirst();
+        return jdbc.query("SELECT * FROM routing_rules WHERE message_type = ? AND enabled = 1 ORDER BY priority DESC LIMIT 1",
+                (rs, row) -> new RoutingRule(rs.getLong("id"), rs.getString("name"), rs.getString("message_type"),
+                        rs.getString("destination"), rs.getInt("priority"), rs.getInt("enabled") == 1), type)
+                .stream().findFirst();
     }
 
-    public boolean update(long id, int priority, boolean enabled, String destination) 
-    {
-        // Update the routing rule with the given ID, setting the new priority, enabled status, and destination
-        // Use jdbc.update to execute the SQL update query
-        // Return true if exactly one row was updated, false otherwise
+    public boolean update(long id, int priority, boolean enabled, String destination) {
+        return jdbc.update("UPDATE routing_rules SET priority = ?, enabled = ?, destination = ? WHERE id = ?",
+                priority, enabled ? 1 : 0, destination, id) == 1;
     }
 }
