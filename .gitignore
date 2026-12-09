@@ -5,3 +5,6 @@
 .docx/*
 .pptx/*
 .xlsx/*
+
+###Database###
+.db/*
