@@ -65,16 +65,13 @@ public class ExceptionController
     @PostMapping("/{id}/retry")
     public void retry(@PathVariable Long id)
     {
-        // Not sure what it is I actually have to do here
-        // Either its changing the status of the exception
-        // to retry or its actually retrying the exception
-        // idk
+        
     }
 
     @PostMapping("/{id}/reject")
     public void reject(@PathVariable Long id)
     {
-        // Same for this method as above
+        
     }
 
     private String sanitisedPayload(String payload)
