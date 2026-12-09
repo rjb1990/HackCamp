@@ -45,7 +45,7 @@ async function loadStats() {
     $('#metric-exceptions').textContent = stats.exceptions;
     $('#nav-exceptions').textContent = stats.exceptions;
     $('#metric-rate').textContent = `${Number(stats.successRate).toFixed(1)}%`;
-    $('#metric-time').innerHTML = `${Number(stats.averageProcessingTimeMs).toFixed(1)} <small>ms</small>`;
+    $('#metric-time').innerHTML = `${Number(stats.averageProcessingTimeMS).toFixed(1)} <small>ms</small>`;
     renderRecent(stats.recentMessages || []);
     await loadFeederStatus();
 }
