@@ -45,9 +45,9 @@ public class ExceptionRepository
     {
         if (status == null || status.isBlank()) 
         {
-            return jdbc.query("SELECT * FROM exceptions ORDER BY created_at DESC LIMIT 200", ROW_MAPPER); // Query all exceptions if no status filter is provided
+            return jdbc.query("SELECT * FROM exceptions LIMIT 200", ROW_MAPPER); // Query all exceptions if no status filter is provided
         }
-        return jdbc.query("SELECT * FROM exceptions WHERE status = ? ORDER BY created_at DESC LIMIT 200", ROW_MAPPER, status); // Query exceptions filtered by status
+        return jdbc.query("SELECT * FROM exceptions WHERE status = ? LIMIT 200", ROW_MAPPER, status); // Query exceptions filtered by status
     }
 
     public Optional<ExceptionRecord> findById(long id) 
