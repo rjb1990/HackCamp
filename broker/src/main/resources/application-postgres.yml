@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/dematic_broker}
+    username: ${DATABASE_USERNAME:dematic}
+    password: ${DATABASE_PASSWORD:dematic}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-init-sql: SELECT 1
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema-postgres.sql

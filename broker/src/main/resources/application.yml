@@ -1,0 +1,31 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+spring:
+  application:
+    name: dematic-message-broker
+  datasource:
+    # Shared sample database at the repository root (path is relative to the broker/ working directory)
+    url: jdbc:sqlite:../Database/dematic-broker.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+      connection-init-sql: PRAGMA foreign_keys=ON
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+  thymeleaf:
+    cache: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+broker:
+  grafana:
+    url: ${GRAFANA_URL:http://127.0.0.1:3000}
+  inference:
+    enabled: false
+    base-url: http://127.0.0.1:8000
+    model: qwen

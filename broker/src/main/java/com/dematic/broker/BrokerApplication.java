@@ -1,10 +1,11 @@
 package com.dematic.broker;
 // Main application class for the Broker application
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 // This class initializes the application and ensures the data directory exists before starting the Spring Boot application.
 @SpringBootApplication // Marks this class as a Spring Boot application
 public class BrokerApplication // Main class for the Broker application
@@ -14,7 +15,7 @@ public class BrokerApplication // Main class for the Broker application
 	{
 		try	
 		{
-			Files.createDirectories(Path.of(first: "data")); 
+			Files.createDirectories(Path.of("data")); 
 			// Ensure the "data" directory exists before starting the application
 		} 
 		catch (IOException e)  

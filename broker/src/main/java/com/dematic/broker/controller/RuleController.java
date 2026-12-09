@@ -15,8 +15,8 @@ import com.dematic.broker.repository.RuleRepository;
 
 @RestController
 @RequestMapping("/api/rules")
-public class RuleController {
-
+public class RuleController 
+{
     // Fields
     private final RuleRepository rules;
 
@@ -25,17 +25,9 @@ public class RuleController {
         this.rules = rules;
     }
 
-    // Methods
-    /**
-     * Returns a list of all the routing rules.
-     * 
-     * @return List
-     */
     @GetMapping
-    public List<RoutingRule> list() {
-        // Am I insane or is this all that is needed for this?
-        // Probably needs some checks to make sure that the list
-        // given is as we want it??? maybe?? idk
+    public List<RoutingRule> list() 
+    {
         return rules.findAll();
     }
 
@@ -58,6 +50,8 @@ public class RuleController {
             return Map.of("updated", false);
         return Map.of("updated", true);
     }
+
+    
 
     /**
      * Used by update to set new attributes of RoutingRule record.
