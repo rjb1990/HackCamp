@@ -35,7 +35,7 @@ function emptyRow(columns, text) {
 }
 function renderRecent(items) {
     $('#recent-table').innerHTML = items.length ? items.slice(0, 7).map((message) =>
-        `<tr><td>${escapeText(new Date(message.receivedAt).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'}))}</td><td class="message-id">${escapeText(message.id.slice(0, 12))}</td><td>${escapeText(message.messageType)}</td><td>${escapeText(message.destination || '—')}</td><td>${badge(message.status)}</td><td>${message.processingTimeMs ?? '—'} ms</td></tr>`
+        `<tr><td>${escapeText(new Date(message.receivedAt).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'}))}</td><td class="message-id">${escapeText(message.id.slice(0, 12))}</td><td>${escapeText(message.messageType)}</td><td>${escapeText(message.destination || '—')}</td><td>${badge(message.status)}</td><td>${message.processedDuration ?? '—'} ms</td></tr>`
     ).join('') : emptyRow(6, 'No messages yet. Generate sample messages from Data feeder.');
 }
 async function loadStats() {
@@ -80,7 +80,7 @@ async function loadMessages() {
     if ($('#filter-status').value) params.set('status', $('#filter-status').value);
     const data = await api(`/api/messages?${params}`);
     $('#messages-table').innerHTML = data.items.length ? data.items.map(message =>
-        `<tr><td><button class="text-link inspect-message" data-id="${escapeText(message.id)}">${escapeText(message.id.slice(0, 18))}…</button></td><td>${escapeText(message.messageType)}</td><td>${escapeText(message.source)}</td><td>${escapeText(message.destination || '—')}</td><td>${badge(message.status)}</td><td>${escapeText(formatTime(message.receivedAt))}</td><td>${message.processingTimeMs ?? '—'} ms</td></tr>`
+        `<tr><td><button class="text-link inspect-message" data-id="${escapeText(message.id)}">${escapeText(message.id.slice(0, 18))}…</button></td><td>${escapeText(message.messageType)}</td><td>${escapeText(message.source)}</td><td>${escapeText(message.destination || '—')}</td><td>${badge(message.status)}</td><td>${escapeText(formatTime(message.receivedAt))}</td><td>${message.processedDuration ?? '—'} ms</td></tr>`
     ).join('') : emptyRow(7, 'No messages match these filters.');
 }
 async function loadExceptions() {
