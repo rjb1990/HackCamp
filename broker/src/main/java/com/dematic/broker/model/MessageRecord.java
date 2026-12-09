@@ -19,6 +19,6 @@ public record MessageRecord(
     String receivedAt, 
     String processedAt, 
     Long processedDuration) 
-    {
+{
     // Additional methods or logic related to the message record can be added here, but are currently not needed due to the staging of the application and development timeframe.
 }

@@ -19,8 +19,8 @@ import com.dematic.broker.service.EndpointService;
 
 @RestController
 @RequestMapping("/api/rules")
-public class RuleController {
-
+public class RuleController 
+{
     // Fields
     private final RuleRepository rules;
 
@@ -29,14 +29,9 @@ public class RuleController {
         this.rules = rules;
     }
 
-    // Methods
-    /**
-     * Returns a list of all the routing rules.
-     * 
-     * @return List
-     */
     @GetMapping
-    public List<RoutingRule> list() {
+    public List<RoutingRule> list() 
+    {
         return rules.findAll();
     }
 
@@ -61,6 +56,8 @@ public class RuleController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Routing rule not found.");
         return Map.of("updated", true);
     }
+
+    
 
     /**
      * Used by update to set new attributes of RoutingRule record.

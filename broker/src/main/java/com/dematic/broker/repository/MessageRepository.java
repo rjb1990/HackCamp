@@ -1,12 +1,14 @@
 package com.dematic.broker.repository;
 // Repository for managing message records in the database.
-import com.dematic.broker.model.MessageRecord;
-import com.dematic.broker.model.MessageStatus;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import java.util.List;
-import java.util.Optional;
+
+import com.dematic.broker.model.MessageRecord;
+import com.dematic.broker.model.MessageStatus;
 // Provides methods for inserting, updating, and querying message records.
 @Repository // Marks this class as a Spring repository component.
 public class MessageRepository  // Repository for managing message records in the database.
@@ -22,115 +24,101 @@ public class MessageRepository  // Repository for managing message records in th
                 processingTimeMs); // Returns the constructed MessageRecord.
     };
 
-    private final JdbcTemplate jdbc; // JdbcTemplate for executing SQL queries.
+    private final JdbcTemplate jdbc; // JdbcTemplate for executing SQL queries and updates.
 
-    public MessageRepository(JdbcTemplate jdbc) {
-        this.jdbc = jdbc; // Initialize the JdbcTemplate
-    }
-  
-    public long insert(String type, String payload, String recievedAt) {
-        // Insert a new message record
-        jdbc.update("INSERT INTO messages (type, payload, status, receivedAt) VALUES (?, ?, 'RECEIVED', ?)",
-            type, payload, recievedAt
-        ); // Execute the insert query with the provided parameters
-        return jdbc.queryForObject("SELECT MAX(id) FROM messages WHERE payload = ?", Long.class, payload); 
-        // Return the ID of the newly inserted message record (Will currently bring out a NullPointer warning - Ignore right now.)
-    }
-
-    public void updateProcessing(String id, MessageStatus status, String destination, String processedAt, long elapsedMS) 
+    public MessageRepository(JdbcTemplate jdbc) 
     {
-        // Update the processing details of a message record
-        // Use jdbc.update to execute the SQL update query
-        // Update the message record with the given ID, setting the new status, destination, processed timestamp, and elapsed processing time
+        this.jdbc = jdbc; // Initializes the JdbcTemplate for this repository. & ensures it can be used for database operations.
     }
 
-    public void updateRetryMetadata(String id, String type, String source)
+    public void insert(String id, String type, String source, String payload, String receivedAt) // Inserts a new message record into the database with the given details.
     {
-        // Update the retry metadata of a message record
-        // Use jdbc.update to execute the SQL update query
-        // Update the message record with the given ID, setting the new type and source values
+        jdbc.update("INSERT INTO messages (id, message_type, source, payload, status, received_at) VALUES (?, ?, ?, ?, 'RECEIVED', ?)",
+                id, type, source, payload, receivedAt);
     }
 
-     public Optional<MessageRecord> findById(String id) 
+    public void updateProcessing(String id, MessageStatus status, String destination, String processedAt, long elapsedMs) // Updates the processing details of a message record, including status, destination, processed time, and elapsed processing time.
     {
-        return jdbc.query("SELECT * FROM messages WHERE id = ?", ROW_MAPPER, id).stream().findFirst(); 
-        // Query the message by ID and return the first result as an Optional
+        jdbc.update("UPDATE messages SET status = ?, destination = ?, processed_at = ?, processing_time_ms = ? WHERE id = ?",
+                status.name(), destination, processedAt, elapsedMs, id);
     }
 
-    public List<MessageRecord> findAll(String type) {
-        if (type == null) 
-        {
-            return jdbc.query("SELECT * FROM messages ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER); // Query all messages if no type filter is provided
+    public void updateRetryMetadata(String id, String type, String source) // Updates the retry metadata for a message record, specifically the message type and source.
+    {
+        jdbc.update("UPDATE messages SET message_type = ?, source = ? WHERE id = ?", type, source, id);
+    }
+
+    public Optional<MessageRecord> findById(String id) // Finds a message record by its ID, returning an Optional containing the record if found.
+    {
+        return jdbc.query("SELECT * FROM messages WHERE id = ?", ROW_MAPPER, id).stream().findFirst();
+    }
+
+    public boolean exists(String id) 
+    // Checks if a message record with the given ID exists in the database.
+    {
+        Boolean exists = jdbc.queryForObject("SELECT EXISTS(SELECT 1 FROM messages WHERE id = ?)", Boolean.class, id);
+        return Boolean.TRUE.equals(exists);
+    }
+
+    public List<MessageRecord> findRecent(String type, String status, int limit, int offset) // Retrieves a list of recent message records filtered by type and status, with pagination support.        
+    {
+        StringBuilder sql = new StringBuilder("SELECT * FROM messages WHERE 1=1");
+        if (type != null && !type.isBlank()) sql.append(" AND message_type = ?");
+                            if (status != null && !status.isBlank()) sql.append(" AND status = ?");
+                            sql.append(" ORDER BY received_at DESC LIMIT ? OFFSET ?");
+        if (type != null && !type.isBlank() && status != null && !status.isBlank()) {
+            return jdbc.query(sql.toString(), ROW_MAPPER, type, status, limit, offset);
         }
-        return jdbc.query("SELECT * FROM messages WHERE type = ? ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER, type); // Query messages filtered by type
+        if (type != null && !type.isBlank()) return jdbc.query(sql.toString(), ROW_MAPPER, type, limit, offset);
+        if (status != null && !status.isBlank()) return jdbc.query(sql.toString(), ROW_MAPPER, status, limit, offset);
+        return jdbc.query(sql.toString(), ROW_MAPPER, limit, offset);
     }
 
-    public boolean exists(String id)
+    public long count() // Counts the total number of message records in the database.
     {
-        // Check if a message with the given ID exists
-        // Return true if a message with the given ID exists, false otherwise
+        return countWhere("");
     }
 
-    /*
-    * Find all messages, optionally filtered by type
-    * If type is null, return the latest 200 messages
-    * Otherwise, return the latest 200 messages of the specified type
-    */
-    public List<MessageRecord> findRecent(String type, String status, int limit, int offset) 
+    public long countWhere(String predicate) // Counts the number of message records that satisfy the given SQL predicate.
     {
-    /*
-        Construct a SQL Query to fetch recent messages filtered by the type and status, utilising a 
-        pagination limit and offset.
-        we allow for a find all function above.
-        The query should dynamically include the type and status filters only if they are provided.
-    */ 
+        Long count = jdbc.queryForObject("SELECT COUNT(*) FROM messages " + predicate, Long.class);
+        return count == null ? 0 : count;
     }
-    // public List<MessageRecord> findAll() {
-    //     return jdbc.query("SELECT * FROM messages ORDER BY recievedAt DESC LIMIT 200", ROW_MAPPER);
-    // }
 
-   public long count()
-   {
-    // Count the total number of messages in the database (Use predicate)
-   }
-   public long countWhere(String predicate)
-   {
-       // Count the number of messages matching the given predicate this satisfies the condition specified by the predicate
-   }
-    
-   public long countReceivedBetween(String start, String end) 
+    public long countReceivedBetween(String start, String end) 
     { // Counts the number of messages received between the specified start and end timestamps.
-        
+        Long count = jdbc.queryForObject("SELECT COUNT(*) FROM messages WHERE received_at >= ? AND received_at < ?",
+                Long.class, start, end);
+        return count == null ? 0 : count;
     }
 
     public long countDeliveredBetween(String start, String end) 
     { // Counts the number of messages delivered between the specified start and end timestamps.
-        
+        Long count = jdbc.queryForObject("SELECT COUNT(*) FROM messages WHERE status = 'DELIVERED' AND processed_at >= ? AND processed_at < ?",
+                Long.class, start, end);
+        return count == null ? 0 : count;
     }
 
     public long countDeliveredTo(String destination) 
     { // Counts the number of messages delivered to the specified destination.
-        
+        return java.util.Objects.requireNonNull(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM messages WHERE status = 'DELIVERED' AND destination = ?", Long.class, destination));
     }
 
     public double averageProcessingTime() 
     { // Calculates the average processing time of messages that have a non-null processing time.
-       
+        Double average = jdbc.queryForObject("SELECT AVG(processing_time_ms) FROM messages WHERE processing_time_ms IS NOT NULL", Double.class);
+        return average == null ? 0 : average;
     }
 
     public List<DestinationCount> destinationCounts() 
     { // Retrieves a list of destinations along with the count of delivered messages for each destination.
-       
+        return jdbc.query("SELECT destination, COUNT(*) AS total FROM messages WHERE status = 'DELIVERED' GROUP BY destination",
+                (rs, row) -> new DestinationCount(rs.getString("destination"), rs.getLong("total")));
     }
+
     public record DestinationCount(String destination, long total) 
     { // Represents a destination along with the count of delivered messages for that destination.
         // No additional fields or methods are needed as the record automatically provides accessors for its components.
     }
-    public Optional<MessageRecord> findRecent() {
-        return jdbc.query("SELECT * FROM message ORDER BY recievedAt DESC LIMIT 1", ROW_MAPPER).stream().findFirst();
-        // Query the latest message and return it as an Optional
-    }
-
-
-
 }
