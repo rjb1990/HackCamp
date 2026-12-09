@@ -87,7 +87,7 @@ async function loadExceptions() {
     const status = $('#exception-filter').value;
     const data = await api(`/api/exceptions${status ? `?status=${encodeURIComponent(status)}` : ''}`);
     $('#exceptions-table').innerHTML = data.items.length ? data.items.map(exception =>
-        `<tr><td>${exception.id}</td><td class="message-id">${escapeText(exception.messageId.slice(0, 16))}…</td><td>${escapeText(exception.reason)}</td><td>${badge(exception.status)}</td><td>${escapeText(formatTime(exception.createdAt))}</td><td><button class="button secondary inspect-exception" data-id="${exception.id}">Inspect</button></td></tr>`
+        `<tr><td>${exception.id}</td><td class="message-id">${escapeText(exception.messageID.slice(0, 16))}…</td><td>${escapeText(exception.reason)}</td><td>${badge(exception.status)}</td><td>${escapeText(formatTime(exception.createdAt))}</td><td><button class="button secondary inspect-exception" data-id="${exception.id}">Inspect</button></td></tr>`
     ).join('') : emptyRow(6, 'The exception queue is empty.');
 }
 async function loadRules() {
